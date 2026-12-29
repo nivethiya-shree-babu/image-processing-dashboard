@@ -13,6 +13,34 @@ An interactive webcam-based image processing application developed using JavaScr
 - Interactive face-controlled games
 - Cartoon mosaic effects and background replacement
 
+
+## Technical Implementation
+
+### Pixel Manipulation
+
+Webcam images are processed at pixel level using their red, green, blue and alpha (RGBA) values. Individual colour components are manipulated to produce greyscale images, brightness adjustments and RGB channel separation.
+
+### Image Thresholding
+
+Pixel intensity values are compared against adjustable thresholds to separate image regions. Independent threshold controls allow users to observe how different intensity levels affect the resulting binary images.
+
+### Colour-Space Conversion
+
+Images are converted from RGB into HSV and YCbCr colour spaces. HSV represents hue, saturation and value, while YCbCr separates luminance from chrominance. These transformations allow image components to be processed independently of their original RGB representation.
+
+### Face Detection and Filtering
+
+Face detection identifies facial regions within captured images. The detected region is used to apply localised visual transformations, including greyscale conversion, horizontal flipping and pixelation, while retaining the surrounding image.
+
+### Interactive Face-Based Extensions
+
+Face tracking is used as an alternative input mechanism for interactive features. Facial movement controls elements within the application, including a star-catching game and a face-direction indicator.
+
+### Modular Architecture
+
+The application separates image processing, visual effects, interface controls and shared utilities into individual JavaScript modules. This improves code readability, maintainability and feature extensibility.
+
+
 ## Technologies Used
 
 - JavaScript
