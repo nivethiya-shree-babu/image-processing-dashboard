@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GP CW2 - Box Layout</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff1f6; /* soft pink page */
+      color: #3a1f2d;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 12px 30px;
+    }
+
+    canvas {
+      display: block;
+      margin: 14px auto;
+      background: #fffafb; /* almost white pink */
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(58, 31, 45, 0.12);
+    }
+
+    .notes {
+      width: min(1100px, 95vw);
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(58, 31, 45, 0.90);
+
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 105, 180, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(58, 31, 45, 0.08);
+    }
+
+    code {
+      color: #b01257;
+      background: rgba(255, 105, 180, 0.14);
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="notes"> 
+      <div><b><code>Instructions</code></b></div>
+      <div><b>Allow webcam access when prompted.</b></div>
+      <div><b>Press <code>S</code> to capture a snapshot and start.</b></div>
+      <div><b>Face detection: <code>0</code> none, <code>1</code> greyscale, <code>2</code> flip, <code>3</code> pixelate.</b></div>
+      <div><b><code>Ext 1 (Lovestruck)</code>: Fun live filter that makes hearts appear on your head and slowly disappear upwards.</b></div>
+      <div><b><code>Ext 2 (Star catcher)</code>: Click the panel to start and move your face to move the basket. Catch stars, avoid bombs. Star count is displayed on the bottom left of the grid.</b></div>
+      <div><b><code>Ext 3 (Face direction arrow)</code>: Move your head left and right and watch the arrow point to the direction you are facing .</b></div>
+      <div><b><code>Ext 4 (Cartoon Mosiac)</code>: Fun live filter that makes you look like a Mosiac.</b></div>
+      <div><b><code>Ext 5 (Live background replce)</code>: Click the button in the controls and watch the background colour change on your captured image.</b></div>
+
+    </div>
+  </div>
+
+  <!-- p5.js via CDN -->
+  <script src="library/p5.min.js"></script>
+  <script src="library/objectdetect.js"></script>
+  <script src="library/objectdetect.frontalface.js"></script>
+  <script src="library/ml5.min.js"></script>
+
+
+
+  <!-- Load order: globals/utilities -> box modules -> sketch last -->
+  <script src="globals.js"></script>
+  <script src="utils_pixels.js"></script>
+  <script src="box_snapshot.js"></script>
+
+  <script src="box_webcam_live.js"></script>
+  <script src="box_greyscale_dim.js"></script>
+
+  <script src="box_rgb_red.js"></script>
+  <script src="box_rgb_green.js"></script>
+  <script src="box_rgb_blue.js"></script>
+
+  <script src="box_thresh_red.js"></script>
+  <script src="box_thresh_green.js"></script>
+  <script src="box_thresh_blue.js"></script>
+
+  <script src="box_cspace_ycbcr.js"></script>
+  <script src="box_cspace_hsv.js"></script>
+
+  <script src="box_thresh_ycbcr.js"></script>
+  <script src="box_thresh_hsv.js"></script>
+
+  <script src="box_face_detect.js"></script>
+  <script src="box_face_filter1_grey.js"></script>
+  <script src="box_face_filter2_flip.js"></script>
+  <script src="box_face_filter3_pixelate.js"></script>
+  <script src="canvas_slider.js"></script>
+  <script src="box_live_lovestruck.js"></script>
+  <script src="box_live_starcatcher.js"></script>
+  <script src="box_live_face_direction.js"></script>
+  <script src="box_cartoon.js"></script>
+  <script src="box_live_bg_replace.js"></script>
+
+  
+  
+
+
+
+  <script src="sketch.js"></script>
+</body>
+</html>
